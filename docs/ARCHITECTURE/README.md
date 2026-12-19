@@ -10,10 +10,10 @@ flowchart LR
 
     subgraph vm["VM 执行"]
         cpu["虚拟 CPU"]
-        mmu["内存管理单元"]
+        mm["内存管理（MM）"]
     end
 ```
 ## 组件设计
   - 解释引擎
   - cpu
-  - mmu
+  - [mm](mm.md)
