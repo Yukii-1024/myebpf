@@ -56,7 +56,7 @@ uint32_t vmm_create(void){
     if(table_id == UINT32_MAX)   return UINT32_MAX;
 
     // PMM 不清零页框，创建页表时清除所有旧表项。
-    uint32_t* table = (uint32_t*)pmm_frame_addr_unchecked(table_id);
+    uint32_t* table = (uint32_t*)pmm_get_frame_addr(table_id);
     for(uint32_t vpn = 0; vpn < VMM_PAGE_COUNT; vpn++){
         table[vpn] = 0;
     }
@@ -120,7 +120,7 @@ static bool vmm_transfer(uint32_t table_id, uint64_t addr, uint8_t* dst, const u
 
         // 每次只复制当前页内的字节，下一页的物理页框可能不连续。
         uint32_t frame_id = table[vpn] & PTE_PFN_MASK;
-        uint8_t* data = pmm_frame_addr_unchecked(frame_id) + offset;
+        uint8_t* data = pmm_get_frame_addr(frame_id) + offset;
         uint8_t* to = dst ? dst + copied : data;
         const uint8_t* from = src ? src + copied : data;
         for(uint64_t i = 0; i < chunk; i++){
